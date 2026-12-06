@@ -1182,8 +1182,6 @@ $form->addField("file_gambar", "File Gambar", "file");
 ```
 
 **Capture hasil**
-
-![Form tambah barang](screenshots/13-barang-tambah.png)
 ![Data setelah ditambah](screenshots/13-barang-tambah-hasil.png)
 
 #### 13.3 Update: `module/barang/ubah.php`
