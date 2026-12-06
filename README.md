@@ -1251,7 +1251,6 @@ $form->addField("file_gambar", "File Gambar", "file");
 
 **Capture hasil**
 
-![Form ubah barang](screenshots/13-barang-ubah.png)
 ![Data setelah diubah](screenshots/13-barang-ubah-hasil.png)
 
 #### 13.4 Delete: `module/barang/hapus.php`
@@ -1281,7 +1280,6 @@ exit;
 
 **Capture hasil**
 
-![Konfirmasi hapus](screenshots/13-barang-hapus.png)
 ![Data setelah dihapus](screenshots/13-barang-hapus-hasil.png)
 
 ---
