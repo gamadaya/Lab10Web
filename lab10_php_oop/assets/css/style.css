@@ -147,3 +147,88 @@ button:hover {
     padding: 0 0 8px;
   }
 }
+input[type="email"] {
+  font-family: inherit;
+  font-size: 16px;
+  color: #000;
+  border: 1px solid #000;
+  padding: 4px 6px;
+  background: #fff;
+}
+
+nav .user {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #000;
+  font-size: 14px;
+}
+nav form {
+  margin-top: 8px;
+}
+/* ===== Halaman demo API: tabel daftar barang ===== */
+#daftar-barang td {
+  white-space: nowrap;
+}
+#daftar-barang td:nth-child(2) {
+  white-space: normal;
+} /* nama boleh turun baris */
+#daftar-barang td:nth-child(n + 4):nth-child(-n + 6) {
+  text-align: right;
+} /* harga dan stok rata kanan */
+#daftar-barang button {
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+/* ===== Halaman demo API: form barang ===== */
+.form-api fieldset {
+  border: 1px solid #000;
+  padding: 16px 20px 20px;
+  max-width: 520px;
+  margin: 0;
+}
+.form-api legend {
+  font-weight: bold;
+  padding: 0 8px;
+}
+.form-api .baris {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+.form-api input[type="text"],
+.form-api input[type="number"],
+.form-api select {
+  width: 100%;
+}
+.form-api .aksi-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #000;
+}
+.form-api button[type="submit"] {
+  font-weight: bold;
+  border-width: 2px;
+}
+
+/* Kotak pesan hasil request (muncul hanya jika ada isinya) */
+#pesan-api:empty {
+  display: none;
+}
+#pesan-api:not(:empty) {
+  max-width: 520px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid #000;
+  font-weight: bold;
+}
+
+@media (max-width: 520px) {
+  .form-api .baris {
+    grid-template-columns: 1fr;
+  }
+}

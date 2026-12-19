@@ -75,7 +75,7 @@ class Database
     /* ---------- Tabel users (Latihan 3) ---------- */
     public function getAllUsers()
     {
-        return $this->fetchAll("SELECT id, nama, email FROM users ORDER BY id");
+        return $this->fetchAll("SELECT id, nama, email, role FROM users ORDER BY id");
     }
 
     public function insertUser($nama, $email)
@@ -132,6 +132,29 @@ class Database
     public function close()
     {
         $this->conn->close();
+    }
+    public function findUserByEmail($email)
+    {
+        return $this->fetchOne(
+            "SELECT id, nama, email, password_hash, role
+         FROM users WHERE email = ? LIMIT 1",
+            "s",
+            [$email]
+        );
+    }
+
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user";   // role selalu 'user', tidak bisa dipilih dari form
+        return $this->execute(
+            "INSERT INTO users (nama, email, password_hash, role) VALUES (?, ?, ?, ?)",
+            "ssss",
+            [$nama, $email, $passwordHash, $role]
+        ) !== false;
+    }
+    public function getInsertId()
+    {
+        return $this->conn->insert_id;
     }
 }
 ?>
