@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #fff;
+  color: #000;
+}
+
+header {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 40px 12px;
+  text-align: center;
+  border-bottom: 3px double #000;
+}
+header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+header p {
+  margin: 0;
+}
+
+.layout {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 40px 32px;
+  display: flex;
+  gap: 24px;
+}
+
+nav {
+  width: 180px;
+  padding-right: 16px;
+  border-right: 1px solid #000;
+}
+nav a {
+  display: block;
+  padding: 4px 0;
+  color: #000;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+nav a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+}
+h2 {
+  font-size: 18px;
+  border-bottom: 1px solid #000;
+  padding-bottom: 4px;
+}
+a {
+  color: #000;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  border: 1px solid #000;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  text-align: center;
+}
+table img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+table.form {
+  width: auto;
+}
+table.form td,
+table.form th {
+  border: 0;
+}
+
+.flash {
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #000;
+}
+.flash.sukses {
+  border-left: 6px solid #000;
+}
+.flash.gagal {
+  border-left: 6px double #000;
+}
+.error {
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  font-family: inherit;
+  font-size: 16px;
+  color: #000;
+  border: 1px solid #000;
+  padding: 4px 6px;
+  background: #fff;
+}
+button {
+  font-family: inherit;
+  font-size: 15px;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+button:hover {
+  background: #eee;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    flex-direction: column;
+    padding: 16px;
+  }
+  nav {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid #000;
+    padding: 0 0 8px;
+  }
+}
+input[type="email"] {
+  font-family: inherit;
+  font-size: 16px;
+  color: #000;
+  border: 1px solid #000;
+  padding: 4px 6px;
+  background: #fff;
+}
+
+nav .user {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #000;
+  font-size: 14px;
+}
+nav form {
+  margin-top: 8px;
+}
+/* ===== Halaman demo API: tabel daftar barang ===== */
+#daftar-barang td {
+  white-space: nowrap;
+}
+#daftar-barang td:nth-child(2) {
+  white-space: normal;
+} /* nama boleh turun baris */
+#daftar-barang td:nth-child(n + 4):nth-child(-n + 6) {
+  text-align: right;
+} /* harga dan stok rata kanan */
+#daftar-barang button {
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+/* ===== Halaman demo API: form barang ===== */
+.form-api fieldset {
+  border: 1px solid #000;
+  padding: 16px 20px 20px;
+  max-width: 520px;
+  margin: 0;
+}
+.form-api legend {
+  font-weight: bold;
+  padding: 0 8px;
+}
+.form-api .baris {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+.form-api input[type="text"],
+.form-api input[type="number"],
+.form-api select {
+  width: 100%;
+}
+.form-api .aksi-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #000;
+}
+.form-api button[type="submit"] {
+  font-weight: bold;
+  border-width: 2px;
+}
+
+/* Kotak pesan hasil request (muncul hanya jika ada isinya) */
+#pesan-api:empty {
+  display: none;
+}
+#pesan-api:not(:empty) {
+  max-width: 520px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid #000;
+  font-weight: bold;
+}
+
+@media (max-width: 520px) {
+  .form-api .baris {
+    grid-template-columns: 1fr;
+  }
+}
